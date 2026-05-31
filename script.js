@@ -3,7 +3,7 @@ const gameArea = document.getElementById("gameArea");
 
 btn.addEventListener("click", startQuest);
 
-function startQuest(){
+function startQuest() {
 
 btn.disabled = true;
 
@@ -27,7 +27,7 @@ let i = 0;
 
 const interval = setInterval(() => {
 
-if(i < logs.length){
+if (i < logs.length) {
 
 const div = document.createElement("div");
 
@@ -37,23 +37,23 @@ div.innerText = logs[i];
 gameArea.appendChild(div);
 
 div.scrollIntoView({
-behavior:"smooth"
+behavior: "smooth"
 });
 
 i++;
 
-}else{
+} else {
 
 clearInterval(interval);
 showChoices();
 
 }
 
-},1000);
+}, 1000);
 
 }
 
-function showChoices(){
+function showChoices() {
 
 const section = document.createElement("div");
 
@@ -81,7 +81,7 @@ gameArea.appendChild(section);
 
 let opened = 0;
 
-document.getElementById("suspects").onclick = function(){
+document.getElementById("suspects").onclick = function () {
 
 this.disabled = true;
 
@@ -111,7 +111,7 @@ checkOpened();
 
 };
 
-document.getElementById("evidence").onclick = function(){
+document.getElementById("evidence").onclick = function () {
 
 this.disabled = true;
 
@@ -139,7 +139,7 @@ checkOpened();
 
 };
 
-document.getElementById("note").onclick = function(){
+document.getElementById("note").onclick = function () {
 
 this.disabled = true;
 
@@ -163,17 +163,15 @@ checkOpened();
 
 };
 
-function checkOpened(){
+function checkOpened() {
 
 opened++;
 
-if(opened === 3){
+if (opened === 3) {
 
 const revealBtn = document.createElement("button");
 
-revealBtn.innerHTML =
-"⚔️ Reveal Final Boss";
-
+revealBtn.innerHTML = "⚔️ Reveal Final Boss";
 revealBtn.style.marginTop = "15px";
 
 revealBtn.onclick = revealIdentity;
@@ -186,7 +184,7 @@ section.appendChild(revealBtn);
 
 }
 
-function addClue(text){
+function addClue(text) {
 
 const clues = document.getElementById("clues");
 
@@ -199,7 +197,7 @@ clues.appendChild(box);
 
 }
 
-function revealIdentity(){
+function revealIdentity() {
 
 const final = document.createElement("div");
 
@@ -222,30 +220,43 @@ And spending a completely unreasonable amount of time on this side quest...
 
 <div class="big-reveal">
 
-👉 YOU ARE TALKING TO HIM 👈
+THE PERSON<br>
+CURRENTLY TALKING<br>
+TO YOU!
 
 </div>
 
-😅 Yep.
+<div class="reveal-message">
+
+━━━━━━━━━━
 
 <br><br>
 
-The anonymous person was me.
+Thank you for surviving months of anonymous nonsense
+
+<br>
+
+long enough to reach this reveal screen.
 
 <br><br>
 
-And honestly...
+Turns out patience was the real achievement.
 
 <br><br>
 
-I figured you deserved a proper reveal
-instead of another anonymous message.
+━━━━━━━━━━
+
+</div>
 
 <div class="reward">
 
 🏆 Rewards Unlocked
 
-<br><br>
+<br>
+
+━━━━━━━━━━
+
+<br>
 
 +999 Courage
 
@@ -257,11 +268,20 @@ instead of another anonymous message.
 
 +Side Quest Completed
 
+<br>
+
++A Long-Awaited Answer
+
+<br><br>
+
+✨ Bonus Effect:
+No more wondering who it was.
+
 </div>
 
 <div class="quest-complete">
 
-✅ QUEST STATUS : FINALLY CONTINUED
+✅ SIDE QUEST CLEARED
 
 </div>
 `;
@@ -269,7 +289,7 @@ instead of another anonymous message.
 gameArea.appendChild(final);
 
 final.scrollIntoView({
-behavior:"smooth"
+behavior: "smooth"
 });
 
 }

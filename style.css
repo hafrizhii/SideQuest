@@ -99,9 +99,7 @@ color:white;
 border:1px solid #ffb6d9;
 }
 
-.choice-btn:hover{
-background:#4a4167;
-}
+.choice-btn:hover
 
 .choice-grid{
 display:grid;
@@ -133,22 +131,39 @@ animation:fade .4s;
 margin-top:20px;
 background:#40335a;
 border:2px solid #ffb6d9;
-padding:20px;
+padding:22px;
 border-radius:15px;
 animation:fade .5s;
 }
 
 .big-reveal{
-font-size:28px;
-font-weight:800;
+font-family:'Press Start 2P',cursive;
+font-size:20px;
+line-height:1.8;
 text-align:center;
-color:#ffd4ea;
-margin:18px 0;
-animation:pulse 1.5s infinite;
+margin:28px 0;
+color:#ffd8ea;
+animation:pulse 2s infinite;
+}
+
+.reveal-message{
+text-align:center;
+line-height:1.9;
+font-size:17px;
+opacity:.95;
+margin-top:5px;
+}
+
+.reward{
+margin-top:20px;
+background:#2d2740;
+padding:14px;
+border-radius:12px;
+line-height:1.9;
 }
 
 .quest-complete{
-margin-top:20px;
+margin-top:18px;
 padding:14px;
 border-radius:12px;
 background:#294d34;
@@ -156,19 +171,12 @@ font-weight:bold;
 text-align:center;
 }
 
-.reward{
-margin-top:12px;
-background:#2d2740;
-padding:12px;
-border-radius:12px;
-}
-
 @keyframes pulse{
 0%{
 transform:scale(1);
 }
 50%{
-transform:scale(1.08);
+transform:scale(1.04);
 }
 100%{
 transform:scale(1);
