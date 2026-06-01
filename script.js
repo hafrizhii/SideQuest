@@ -3,31 +3,26 @@ const gameArea = document.getElementById("gameArea");
 
 btn.addEventListener("click", startQuest);
 
-function startQuest() {
+function startQuest(){
 
 btn.disabled = true;
 
 const logs = [
-"🔍 Searching database...",
-"📂 Checking anonymous records...",
-"🧩 Looking for suspicious clues...",
-"📅 Comparing timeline data...",
-"⚠️ ERROR 404 : Reveal progression missing",
-"🔄 Attempting recovery...",
-"💌 Loading forgotten promises...",
-"🕵️ Tracking anonymous activity...",
-"🤨 Multiple clues found...",
-"📍 All clues point to one person...",
-"🔄 Re-running investigation...",
-"🤔 Same result again...",
-"🚨 This is getting suspicious."
+"🔒 Verifying confidentiality agreement...",
+"📂 Accessing anonymous archives...",
+"🧩 Loading old conversations...",
+"📅 Restoring timeline data...",
+"💌 Recovering forgotten messages...",
+"🕵️ Searching for suspect profile...",
+"🎂 Detecting birthday side events...",
+"🚨 Investigation ready."
 ];
 
 let i = 0;
 
-const interval = setInterval(() => {
+const interval = setInterval(()=>{
 
-if (i < logs.length) {
+if(i < logs.length){
 
 const div = document.createElement("div");
 
@@ -37,186 +32,224 @@ div.innerText = logs[i];
 gameArea.appendChild(div);
 
 div.scrollIntoView({
-behavior: "smooth"
+behavior:"smooth"
 });
 
 i++;
 
-} else {
+}else{
 
 clearInterval(interval);
-showChoices();
+startQuestions();
 
 }
 
-}, 1000);
+},900);
 
 }
 
-function showChoices() {
+const questions = [
 
-const section = document.createElement("div");
+{
+question:"💬 Did the suspect randomly ask a lot of questions for absolutely no reason?",
+clue:"✅ Behavior Match Found"
+},
 
-section.innerHTML = `
-<div class="choice-grid">
+{
+question:"💸 Did the suspect ever ask for money, gift cards, or cryptocurrency?",
+clue:"❌ Scam Behavior Not Detected"
+},
 
-<button class="choice-btn" id="suspects">
-🕵️ Check Suspects
-</button>
+{
+question:"💌 Did the suspect disappear and then come back like nothing happened?",
+clue:"✅ Timeline Confirmed"
+},
 
-<button class="choice-btn" id="evidence">
-📂 Open Evidence
-</button>
+{
+question:"🎂 Did the suspect successfully complete the Birthday Quest on March 14 at 00:14?",
+clue:"✅ Birthday Event Located"
+},
 
-<button class="choice-btn" id="note">
-💌 Read Hidden Note
-</button>
+{
+question:"🏃 Did the suspect immediately reveal their identity within the first week?",
+clue:"❌ Historical Records Disagree"
+},
 
-</div>
+{
+question:"🔒 Did the suspect insist this side quest should stay between the two players?",
+clue:"✅ Confidentiality Rule Verified"
+}
 
-<div id="clues"></div>
+];
+
+let currentQuestion = 0;
+
+function startQuestions(){
+
+const intro = document.createElement("div");
+
+intro.className = "clue-box";
+
+intro.innerHTML = `
+🔒 CONFIDENTIAL QUEST
+
+<br><br>
+
+Before accessing the final file...
+
+<br><br>
+
+Please answer the following investigation questions.
+
+<br><br>
+
+<b>Quest Rule:</b>
+
+Keep this reveal between us.
 `;
 
-gameArea.appendChild(section);
+gameArea.appendChild(intro);
 
-let opened = 0;
-
-document.getElementById("suspects").onclick = function () {
-
-this.disabled = true;
-
-addClue(`
-🕵️ SUSPECT LIST
-
-<br><br>
-
-1. Random stranger ❌
-
-<br><br>
-
-2. Secret government agent ❌
-
-<br><br>
-
-3. Professional ghoster ❌
-
-<br><br>
-
-4. Someone who said
-"I'll reveal soon"
-and then vanished for months... 🤨
-`);
-
-checkOpened();
-
-};
-
-document.getElementById("evidence").onclick = function () {
-
-this.disabled = true;
-
-addClue(`
-📂 EVIDENCE FOUND
-
-<br><br>
-
-• Anonymous messages
-
-<br><br>
-
-• Excessive overthinking
-
-<br><br>
-
-• Delayed quest completion
-
-<br><br>
-
-• Extremely suspicious timing
-`);
-
-checkOpened();
-
-};
-
-document.getElementById("note").onclick = function () {
-
-this.disabled = true;
-
-addClue(`
-💌 HIDDEN NOTE
-
-<br><br>
-
-"Sorry this reveal took way longer than intended."
-
-<br><br>
-
-System analysis suggests:
-
-<br><br>
-
-The sender was probably nervous.
-`);
-
-checkOpened();
-
-};
-
-function checkOpened() {
-
-opened++;
-
-if (opened === 3) {
-
-const revealBtn = document.createElement("button");
-
-revealBtn.innerHTML = "⚔️ Reveal Final Boss";
-revealBtn.style.marginTop = "15px";
-
-revealBtn.onclick = revealIdentity;
-
-section.appendChild(revealBtn);
+showQuestion();
 
 }
 
-}
+function showQuestion(){
+
+if(currentQuestion >= questions.length){
+
+showRevealButton();
+return;
 
 }
 
-function addClue(text) {
-
-const clues = document.getElementById("clues");
+const q = questions[currentQuestion];
 
 const box = document.createElement("div");
 
 box.className = "clue-box";
-box.innerHTML = text;
 
-clues.appendChild(box);
+box.innerHTML = `
+<b>Question ${currentQuestion + 1}/${questions.length}</b>
+
+<br><br>
+
+${q.question}
+
+<br><br>
+
+<div class="choice-grid">
+
+<button class="choice-btn yesBtn">
+✅ Yes
+</button>
+
+<button class="choice-btn noBtn">
+❌ No
+</button>
+
+</div>
+`;
+
+gameArea.appendChild(box);
+
+box.scrollIntoView({
+behavior:"smooth"
+});
+
+box.querySelector(".yesBtn").onclick = ()=>{
+answerQuestion(q.clue);
+box.querySelector(".yesBtn").disabled = true;
+box.querySelector(".noBtn").disabled = true;
+};
+
+box.querySelector(".noBtn").onclick = ()=>{
+answerQuestion(q.clue);
+box.querySelector(".yesBtn").disabled = true;
+box.querySelector(".noBtn").disabled = true;
+};
 
 }
 
-function revealIdentity() {
+function answerQuestion(result){
+
+const response = document.createElement("div");
+
+response.className = "clue-box";
+
+response.innerHTML = `
+🧩 System Response
+
+<br><br>
+
+${result}
+`;
+
+gameArea.appendChild(response);
+
+currentQuestion++;
+
+setTimeout(()=>{
+
+showQuestion();
+
+},700);
+
+}
+
+function showRevealButton(){
+
+const finalBox = document.createElement("div");
+
+finalBox.className = "clue-box";
+
+finalBox.innerHTML = `
+📂 Investigation Complete
+
+<br><br>
+
+All answers processed.
+
+<br><br>
+
+Final suspect file unlocked.
+`;
+
+gameArea.appendChild(finalBox);
+
+const revealBtn = document.createElement("button");
+
+revealBtn.innerHTML = "⚔️ Reveal Final Boss";
+
+revealBtn.style.marginTop = "15px";
+
+revealBtn.onclick = revealIdentity;
+
+gameArea.appendChild(revealBtn);
+
+}
+
+function revealIdentity(){
 
 const final = document.createElement("div");
 
 final.className = "final";
 
 final.innerHTML = `
+
 🎯 INVESTIGATION COMPLETE
 
 <br><br>
 
-After checking every clue...
+All clues reviewed.
 
 <br>
 
-Reviewing every record...
+All records checked.
 
 <br>
 
-And spending a completely unreasonable amount of time on this side quest...
+Investigation concluded.
 
 <div class="big-reveal">
 
@@ -228,23 +261,17 @@ TO YOU!
 
 <div class="reveal-message">
 
-━━━━━━━━━━
+After several months,
+
+a delayed reveal,
+
+and a completely unnecessary amount of overthinking...
 
 <br><br>
 
-Thank you for surviving months of anonymous nonsense
+thank you for staying patient
 
-<br>
-
-long enough to reach this reveal screen.
-
-<br><br>
-
-Turns out patience was the real achievement.
-
-<br><br>
-
-━━━━━━━━━━
+until the end of this quest.
 
 </div>
 
@@ -281,15 +308,30 @@ No more wondering who it was.
 
 <div class="quest-complete">
 
-✅ SIDE QUEST CLEARED
+✅ QUEST STATUS : FINALLY CONTINUED
 
 </div>
+
+<div class="reveal-message" style="margin-top:18px">
+
+∧＿∧
+
+<br>
+
+(｡･ω･｡)
+
+<br><br>
+
+Quest Complete.
+
+</div>
+
 `;
 
 gameArea.appendChild(final);
 
 final.scrollIntoView({
-behavior: "smooth"
+behavior:"smooth"
 });
 
 }
